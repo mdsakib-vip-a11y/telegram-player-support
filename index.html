@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Player Support</title>
+
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      color: #ffffff;
+      background: radial-gradient(circle at top, #173b64, #071426 65%);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 420px;
+      padding: 35px 24px;
+      text-align: center;
+      background: rgba(15, 35, 59, 0.95);
+      border: 1px solid #bd984d;
+      border-radius: 22px;
+      box-shadow: 0 15px 45px rgba(0,0,0,0.4);
+    }
+
+    .logo {
+      font-size: 48px;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      color: #e8c477;
+      font-size: 25px;
+      margin: 10px 0;
+    }
+
+    p {
+      color: #c5d1df;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    button {
+      width: 100%;
+      padding: 16px;
+      margin-top: 15px;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    #shareBtn {
+      background: linear-gradient(135deg, #f1d38a, #b88a36);
+      color: #102039;
+    }
+
+    #supportBtn {
+      background: #263f5d;
+      border: 1px solid #536b85;
+      color: white;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    #status {
+      margin-top: 18px;
+      font-size: 13px;
+      color: #e8c477;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="logo">🎧</div>
+
+    <h1>PLAYER SUPPORT</h1>
+
+    <p>
+      আমাদের সাপোর্ট টিমের সঙ্গে যোগাযোগ করতে
+      আপনার Telegram ফোন নম্বর শেয়ার করুন।
+    </p>
+
+    <button id="shareBtn">
+      SHARE PHONE NUMBER
+    </button>
+
+    <button id="supportBtn">
+      CONTINUE WITHOUT SHARING
+    </button>
+
+    <div id="status"></div>
+
+  </div>
+
+  <script>
+    const ICX_URL =
+      "https://chat-cs002.icxglobal.ai/?bid=ede7ffee-d5b8-4689-a0bd-0c47e72d1b4e&lang=bn";
+
+    const tg = window.Telegram?.WebApp;
+
+    const shareBtn = document.getElementById("shareBtn");
+    const supportBtn = document.getElementById("supportBtn");
+    const status = document.getElementById("status");
+
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    } else {
+      status.textContent =
+        "ফোন নম্বর শেয়ার করতে Telegram-এর ভিতরে এই পেজটি খুলুন।";
+    }
+
+    function openICX() {
+      window.location.href = ICX_URL;
+    }
+
+    shareBtn.addEventListener("click", function () {
+
+      if (!tg || typeof tg.requestContact !== "function") {
+        status.textContent =
+          "অনুগ্রহ করে Telegram Mini App-এর ভিতরে চেষ্টা করুন।";
+        return;
+      }
+
+      shareBtn.disabled = true;
+      status.textContent = "ফোন নম্বর শেয়ারের অনুমতির অপেক্ষায়...";
+
+      tg.requestContact(function (sent) {
+
+        shareBtn.disabled = false;
+
+        if (sent) {
+          status.textContent = "ধন্যবাদ! ICX Support খোলা হচ্ছে...";
+
+          setTimeout(openICX, 700);
+
+        } else {
+          status.textContent =
+            "ফোন নম্বর শেয়ার করা হয়নি। চাইলে নিচের বাটন ব্যবহার করুন।";
+        }
+
+      });
+    });
+
+    supportBtn.addEventListener("click", function () {
+      openICX();
+    });
+
+  </script>
+
+</body>
+</html>
